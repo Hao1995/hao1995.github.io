@@ -55,5 +55,14 @@ places.push(
     cost:['食記記錄花枝丸 NT$40；花枝燒另依現場價。','訪問記ではイカ団子NT$40。花枝燒は店頭価格を確認。','One visitor reported NT$40 for cuttlefish balls. Check the board for the fried cuttlefish.'],
     caution:['現炸需要等，先看隊伍並確認出餐時間。','注文後に揚げるので、列と待ち時間を確認。','Food is fried to order. Check the queue and ask how long the next batch will take.'],
     access:['基山街 115 號，沿老街步行可到。','基山街115号。老街を歩いて行ける。','115 Jishan Street on the old-street walking route.'],map:'享初魷花枝燒 瑞芳基山街115號',source:'https://tabelog.com/taiwan/A5403/A540302/54006053/'
+  },{
+    type:'view',name:['基隆山登山步道','基隆山ハイキングコース','Mount Keelung Hiking Trail'],
+    why:['沿石階登上基隆山，天氣好時可從山頂俯瞰九份、金瓜石與北海岸。','石段を登ると、晴れた日は山頂から九份、金瓜石、北海岸を見渡せる。','Climb the stone steps for summit views over Jiufen, Jinguashi and the north coast on clear days.'],
+    order:['主線一路是階梯，單程約 0.89 公里，登頂約 40–50 分鐘。沿途可在涼亭休息。','メインルートは階段で、片道約0.89 km。山頂まで約40〜50分。途中の東屋で休憩できる。','The main route is a stair climb of about 0.89 km each way. Allow 40–50 minutes uphill, with pavilions along the way.'],
+    cost:['免費','無料','Free'],
+    caution:['石階較陡，雨後易滑。穿防滑鞋，預留天黑前下山的時間。','急な石段は雨の後に滑りやすい。滑りにくい靴で、日が暮れる前に下山を。','The steep steps can be slippery after rain. Wear shoes with good grip and leave time to descend before dark.'],
+    access:['從九份老街口往金瓜石方向走約 350 公尺，登山口在隔頂停車場旁。','九份老街の入口から金瓜石方面へ約350 m。登山口は隔頂駐車場のそば。','From the Jiufen Old Street entrance, walk about 350 m toward Jinguashi. The trailhead is by Geding Parking Lot.'],
+    map:'基隆山登山口 新北市瑞芳區 隔頂停車場',
+    source:'https://newtaipei.travel/zh-tw/attractions/detail/112882'
   }
 );

@@ -6,9 +6,28 @@ const walkingPins = [
   [121.845451,25.109240], [121.845369,25.109422], [121.843789,25.108550],
   [121.84538,25.10937], [121.843969,25.108276], [121.843371,25.108113],
   [121.84293,25.10804], null, null, null, [121.84353,25.10867],
-  [121.84338,25.11017], [121.843563,25.108662], null, [121.84408,25.10841]
+  [121.84338,25.11017], [121.843563,25.108662], null, [121.84408,25.10841],
+  [121.84764,25.11182]
 ];
-const walkArt = '<svg class="walk-art" width="100%" height="100%" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="walk-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3L3 -3 M0 12L12 0 M9 15L15 9" stroke="#c9d4bb" stroke-width="1"/></pattern></defs><rect width="1000" height="400" fill="#e9eddd"/><path fill="url(#walk-hatch)" d="M0 0H780C660 70 520 50 440 130S170 150 0 100ZM0 318Q200 240 390 345T1000 300V400H0Z"/><g fill="none" stroke="#c1cdb7" stroke-width="1.2"><path d="M0 82Q100 4 230 52T500 20 M0 102Q110 19 238 68T525 15 M0 121Q120 34 243 84T545 23 M280 400Q460 324 585 364T930 338 M307 400Q465 341 593 380T950 353"/></g><g fill="none" stroke="#d2c4a5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path id="walk-q" d="M104 229Q239 209 296 228T431 237Q515 225 606 219Q679 185 740 158T880 68"/><path id="walk-j" d="M430 285Q469 256 523 260T630 246Q707 215 757 194T832 122L880 68"/><path id="walk-s" d="M550 105Q558 163 606 219L630 246L645 319L651 371"/></g><g fill="none" stroke="#fffcf2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><use href="#walk-q"/><use href="#walk-j"/><use href="#walk-s"/></g></svg>';
+const walkView = [0, -230, 1360, 630];
+const walkArt = `<svg class="walk-art" width="100%" height="100%" viewBox="${walkView.join(' ')}" preserveAspectRatio="none" aria-hidden="true">
+  <defs><pattern id="walk-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3L3 -3 M0 12L12 0 M9 15L15 9" stroke="#c9d4bb" stroke-width="1"/></pattern></defs>
+  <rect x="${walkView[0]}" y="${walkView[1]}" width="${walkView[2]}" height="${walkView[3]}" fill="#e9eddd"/>
+  <path fill="url(#walk-hatch)" d="M0 -230H1360V-206Q1260-146 1160-139Q1010-121 945-35Q878 24 780 0C660 70 520 50 440 130S170 150 0 100ZM0 318Q200 240 390 345T1000 300Q1190 239 1360 252V400H0Z"/>
+  <g fill="none" stroke="#c1cdb7" stroke-width="1.2">
+    <path d="M0 82Q100 4 230 52T500 20 M0 102Q110 19 238 68T525 15 M0 121Q120 34 243 84T545 23 M280 400Q460 324 585 364T930 338 M307 400Q465 341 593 380T950 353"/>
+    <path d="M802-32Q1010-52 1100-152T1320-227 M828-16Q1025-35 1118-138T1358-218 M971 350Q1170 295 1360 300 M993 367Q1190 319 1360 319"/>
+  </g>
+  <g fill="none" stroke="#d2c4a5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path id="walk-q" d="M104 229Q239 209 296 228T431 237Q515 225 606 219Q679 185 740 158T880 68"/>
+    <path id="walk-j" d="M430 285Q469 256 523 260T630 246Q707 215 757 194T832 122L880 68"/>
+    <path id="walk-s" d="M550 105Q558 163 606 219L630 246L645 319L651 371"/>
+    <path id="walk-east" d="M880 68C932 26 949-48 1006-80S1125-108 1166-146Q1218-187 1259-185T1360-155"/>
+  </g>
+  <g fill="none" stroke="#fffcf2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#walk-q"/><use href="#walk-j"/><use href="#walk-s"/><use href="#walk-east"/>
+  </g>
+</svg>`;
 const mapWords = {
   title:['九份散步地圖','九份の散策マップ','Jiufen walking map'],
   caption:['編號對應下方地點。位置與街道為示意，可放大並拖曳地圖。','番号は下の場所一覧に対応。位置と道路は概略です。拡大・ドラッグできます。','Numbers match the places below. Streets and locations are approximate. Zoom in and drag to explore.'],
@@ -21,7 +40,10 @@ function nearbyMap() {
   const local=visible.filter(({i})=>walkingPins[i]);
   const others=visible.filter(({i})=>!walkingPins[i]);
   const marker=({p,i})=>{
-    const [lng,lat]=walkingPins[i],x=(lng-121.83948)/.00648,y=(25.11032-lat)/.00324;
+    const [lng,lat]=walkingPins[i];
+    const [left,top,width,height]=walkView;
+    const x=((lng-121.83948)*1000/.00648-left)/width;
+    const y=((25.11032-lat)*400/.00324-top)/height;
     return '<div class="walk-pin '+(p.type==='view'?'view':'food')+'" data-x="'+x+'" data-y="'+y+'" style="left:'+x*100+'%;top:'+y*100+'%"><i></i><b></b><button title="'+esc(p.name[l])+'" aria-label="'+esc(p.name[l])+'" onclick="place('+i+')">'+(i+1)+'</button></div>';
   };
   const name=({p,i})=>'<button class="walk-key '+(p.type==='view'?'view':'food')+'" onclick="place('+i+')"><b>'+(i+1)+'</b><span>'+bi(p.name)+'</span></button>';
